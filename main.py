@@ -6,13 +6,17 @@ Writes the BTC/USD forecast for 21:00 WIB on 5 December 2026 to
 """
 import os
 
-FORECAST = "$44,500 at 21:00 WIB. The flush is spent: volume fell from ~3,000 to ~260 BTC, and the quantum warning is long-term fear, not imminent, so the drop stalls. $716M ETF outflows and a Dec 9 Fed hike keep buyers out — no bounce, BTC holds near $44,700. Below $42,500 reopens $40,000."
+FORECAST = "$45,100 at 21:00 WIB on Dec 5. BTC bounced from $42,500 back above $45,000, and with 11 minutes from cutoff to target I expect it to stay near spot rather than retest the low."
 
-# Gate: entry must be 1-280 chars of non-blank text naming the call price.
-LO, HI = 1, 280
-ok = LO <= len(FORECAST) <= HI and FORECAST.strip() != "" and FORECAST.startswith("$44,500")
-if not ok:
-    raise SystemExit("bitcoin price call fails the 280-character gate")
+# Gate: 1-280 chars, non-blank, and it must open with the call price.
+def entry_fits(text):
+    size = len(text)
+    within = 1 <= size <= 280
+    has_price = text[:7] == "$45,100"
+    return within and has_price and text.strip() != ""
+
+if not entry_fits(FORECAST):
+    raise SystemExit("price-call entry rejected: gate check failed")
 
 
 def main():
